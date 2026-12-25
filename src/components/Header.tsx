@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { GooglePlayButton } from "@/components/GooglePlayButton";
 import { Logo } from "@/components/Logo";
 import { Icon } from "@/components/icons";
@@ -113,7 +114,8 @@ export function Header() {
             })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex lg:items-start lg:gap-3">
+          <AppStoreBadge compact />
           <GooglePlayButton compact />
         </div>
 
@@ -148,8 +150,9 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <div className="flex justify-center px-4 pt-4">
-            <GooglePlayButton lazy />
+          <div className="flex items-start justify-center gap-3 px-4 pt-4">
+            <AppStoreBadge lazy compact />
+            <GooglePlayButton lazy compact />
           </div>
         </Container>
       </div>

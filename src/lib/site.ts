@@ -23,7 +23,7 @@ export const siteConfig = {
   tagline: "Eat for your goal. Offline, honest, pay once.",
   title: "IronBuddy: Nutrition Tracker – Offline Calorie Counter",
   description:
-    "Offline calorie counter and macro tracker for Android: photograph your plate, scan a barcode or weigh it. Honest numbers for people who train. No account.",
+    "Offline calorie counter and macro tracker for iPhone and Android: photograph your plate, scan a barcode or weigh it. Honest numbers for people who train.",
   url: "https://nutrition.ironbuddy.fit",
   /** The brand home page. */
   brandUrl: "https://ironbuddy.fit",
@@ -42,6 +42,9 @@ export const siteConfig = {
   /** Opens the Play Store app directly from in-app browsers (Instagram, TikTok, ...), with the same UTM tags. */
   playStoreIntent: `intent://details?id=${playStoreId}&referrer=${playReferrer}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(playStoreLinkUrl)};end`,
   playDeveloperUrl: "https://play.google.com/store/apps/developer?id=IronBuddy",
+  /** The App Store listing (Apple ID 6827691306): the canonical address its public page gives, checked 2026-12-25. */
+  appStoreId: "6827691306",
+  appStoreUrl: "https://apps.apple.com/us/app/ironbuddy-nutrition-tracker/id6827691306",
   /** The developer, exactly as named in Play Console. The privacy policy names it. */
   developerName: "IronBuddy",
   githubUrl: "https://github.com/ironbuddyapp",
@@ -54,6 +57,6 @@ export const siteConfig = {
   ogImageHeight: 630,
   ogImageType: "image/jpeg",
   ogImageAlt:
-    "IronBuddy: Nutrition Tracker for Android: photograph your plate, scan a barcode or weigh it. Offline, no account, pay once.",
+    "IronBuddy: Nutrition Tracker for iPhone and Android: photograph your plate, scan a barcode or weigh it. Offline, no account, pay once.",
   freeTrialDays,
 } as const;

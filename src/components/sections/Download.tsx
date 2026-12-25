@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { GooglePlayButton } from "@/components/GooglePlayButton";
 import { Reveal } from "@/components/Reveal";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -22,11 +23,12 @@ export function Download() {
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-lg">
                 Free to download with a {siteConfig.freeTrialDays}-day free trial. After that, one purchase
-                through Google Play keeps it all unlocked, with no subscription. Your
+                through the App Store or Google Play keeps it all unlocked, with no subscription. Your
                 meals stay on your phone, and the app works without a connection.
               </p>
-              <div className="mt-8 flex justify-center">
-                <GooglePlayButton lazy />
+              <div className="mt-8 flex items-start justify-center gap-3">
+                <AppStoreBadge lazy compact />
+                <GooglePlayButton lazy compact />
               </div>
               <div className="mt-8 flex flex-col items-center gap-5 lg:hidden">
                 <SocialLinks />

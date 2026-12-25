@@ -40,6 +40,13 @@ export function Footer() {
                     )}
                   </li>
                 ))}
+                {group.title === "Product" ? (
+                  <li>
+                    <a href={siteConfig.appStoreUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      App Store
+                    </a>
+                  </li>
+                ) : null}
                 {group.title === "Product" && siteConfig.playListingLive ? (
                   <li>
                     <a
@@ -62,7 +69,8 @@ export function Footer() {
           © {new Date().getFullYear()} IronBuddy. All rights reserved.
         </p>
         <p className="text-xs text-muted">
-          Google Play and the Google Play logo are trademarks of Google LLC.
+          Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and App Store
+          are trademarks of Apple Inc., registered in the U.S. and other countries.
         </p>
       </Container>
     </footer>

@@ -97,7 +97,7 @@ function appNode(): JsonLdNode {
     url: absoluteUrl("/"),
     applicationCategory: "HealthApplication",
     applicationSubCategory: "Calorie counter and nutrition tracker",
-    operatingSystem: "Android",
+    operatingSystem: "Android, iOS",
     inLanguage: "en-US",
     image: ogImage.url,
     screenshot: screenshots.map((shot) => ({
@@ -109,21 +109,26 @@ function appNode(): JsonLdNode {
       caption: shot.alt,
     })),
     featureList: appFeatureList,
-    // Only point at the Play listing once it is public; before that it returns "not found".
+    // The App Store listing is public (2026-12-25). Only point at the Play listing once it is public too; before
+    // that it returns "not found".
     ...(siteConfig.playListingLive
       ? {
           downloadUrl: siteConfig.playStoreUrl,
           installUrl: siteConfig.playStoreUrl,
-          sameAs: [siteConfig.playStoreUrl],
+          sameAs: [siteConfig.playStoreUrl, siteConfig.appStoreUrl],
         }
-      : {}),
+      : {
+          downloadUrl: siteConfig.appStoreUrl,
+          installUrl: siteConfig.appStoreUrl,
+          sameAs: [siteConfig.appStoreUrl],
+        }),
     // The download is free, but after the trial a one-time purchase is required to keep logging and editing. No
     // `price`: Google Play sets it per country and the site never states one (and never "0", which would say free).
     // Add an aggregateRating only when it is genuine and shown on the page.
     offers: {
       "@type": "Offer",
       category: "Free trial, then one-time purchase",
-      description: `Free to download with a ${siteConfig.freeTrialDays}-day free trial of everything. After the trial, a one-time in-app purchase through Google Play keeps everything unlocked and is required to keep logging and editing; Google Play shows the price for each country. It also adds the backup file, export and import, share cards, the export for a coach and a customizable Today. No subscription.`,
+      description: `Free to download with a ${siteConfig.freeTrialDays}-day free trial of everything. After the trial, a one-time in-app purchase through the App Store or Google Play keeps everything unlocked and is required to keep logging and editing; the store shows the price for each country. It also adds the backup file, export and import, share cards, the export for a coach and a customizable Today. No subscription.`,
     },
     author: { "@id": ids.organization },
     publisher: { "@id": ids.organization },

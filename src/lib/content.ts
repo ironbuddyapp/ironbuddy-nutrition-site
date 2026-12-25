@@ -206,12 +206,12 @@ export const homeFaqs: Faq[] = [
     id: "offline",
     question: "Does it really work offline?",
     answer:
-      "Yes. The food database, the million barcodes and the photo recognition are all inside the app. Nothing is looked up online, and the app has no account to sign in to. Logging, the food list, barcodes, food recognition and reading labels and plans work without a connection. Google Play uses the internet for the purchase, the review prompt and update notices, and the first use of the page scanner and Google Lens need it too.",
+      "Yes. The food database, the million barcodes and the photo recognition are all inside the app. Nothing is looked up online, and the app has no account to sign in to. Logging, the food list, barcodes, food recognition and reading labels and plans work without a connection. On Android, Google Play uses the internet for the purchase, the review prompt and update notices, and the first use of the page scanner and Google Lens need it too. On iPhone, the App Store handles the purchase online.",
   },
   {
     id: "price",
     question: "How much does it cost?",
-    answer: `It is free to download with a ${siteConfig.freeTrialDays}-day free trial of everything. After that, one payment through Google Play keeps it unlocked for good; Play shows the price for your country. No subscription, no ads.`,
+    answer: `It is free to download with a ${siteConfig.freeTrialDays}-day free trial of everything. After that, one payment through the App Store or Google Play keeps it unlocked for good; the store shows the price for your country. No subscription, no ads.`,
   },
   {
     id: "exact",
