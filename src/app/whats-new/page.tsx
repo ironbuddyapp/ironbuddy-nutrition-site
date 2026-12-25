@@ -26,7 +26,7 @@ export default function WhatsNewPage() {
         lead={
           <>
             What changed in each version of IronBuddy: Nutrition Tracker, newest first. The app is on the App Store for
-            iPhone and coming soon to Google Play.
+            iPhone and on Google Play for Android.
           </>
         }
       />
