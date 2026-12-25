@@ -25,8 +25,8 @@ export default function WhatsNewPage() {
         updated={pages.whatsNew.modified}
         lead={
           <>
-            What changed in each version of IronBuddy: Nutrition Tracker, newest first. The app is in closed testing on
-            Google Play and is not public yet.
+            What changed in each version of IronBuddy: Nutrition Tracker, newest first. The app is on the App Store for
+            iPhone and coming soon to Google Play.
           </>
         }
       />

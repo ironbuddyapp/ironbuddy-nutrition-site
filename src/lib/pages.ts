@@ -69,7 +69,7 @@ export const pages = {
     label: "Home",
     title: "IronBuddy: Nutrition Tracker – Offline Calorie Counter",
     description:
-      "Offline calorie counter and macro tracker for Android: photograph your plate, scan a barcode or weigh it. Honest numbers for people who train. No account.",
+      "Offline calorie counter and macro tracker for iPhone and Android: photograph your plate, scan a barcode or weigh it. Honest numbers for people who train.",
     summary: "The offline calorie and macro tracker: photo, barcode or scale, honest numbers, pay once.",
     keywords: { main: "offline calorie counter", supporting: ["macro tracker", "barcode scanner", "photo food logging"] },
     published: LAUNCH,

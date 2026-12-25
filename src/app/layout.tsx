@@ -55,17 +55,12 @@ export const metadata: Metadata = {
     },
   },
   category: "health",
-  ...(siteConfig.playListingLive
-    ? {
-        appLinks: {
-          android: {
-            package: siteConfig.playStoreId,
-            app_name: siteConfig.fullName,
-            url: siteConfig.playStoreUrl,
-          },
-        },
-      }
-    : {}),
+  appLinks: {
+    ios: { app_store_id: siteConfig.appStoreId, app_name: siteConfig.fullName, url: siteConfig.appStoreUrl },
+    ...(siteConfig.playListingLive
+      ? { android: { package: siteConfig.playStoreId, app_name: siteConfig.fullName, url: siteConfig.playStoreUrl } }
+      : {}),
+  },
 };
 
 export default function RootLayout({

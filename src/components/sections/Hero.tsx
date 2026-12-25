@@ -1,4 +1,5 @@
 import { AppScreen, PhoneMockup } from "@/components/PhoneMockup";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { Container } from "@/components/Container";
 import { ExploreIronBuddyButton } from "@/components/ExploreIronBuddyButton";
 import { GooglePlayButton } from "@/components/GooglePlayButton";
@@ -22,7 +23,7 @@ export function Hero() {
           <h1 className="max-w-xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1.5 pl-2.5 pr-3.5 font-[family-name:var(--font-display)] text-xs font-medium tracking-[0.04em] text-primary">
               <span aria-hidden className="h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_rgba(242,179,61,0.9)]" />
-              {siteConfig.fullName} for Android
+              {siteConfig.fullName} for iPhone and Android
               <span className="sr-only">. </span>
             </span>
             <span className="mt-3 block text-[1.85rem] font-semibold leading-[1.05] tracking-tight text-white lg:mt-6 lg:text-[3.9rem] lg:leading-[1.02]">
@@ -65,8 +66,9 @@ export function Hero() {
           </ul>
 
           <div className="mt-4 flex flex-col gap-3 lg:mt-10 lg:flex-row lg:items-center">
-            <div className="hidden lg:block">
-              <GooglePlayButton />
+            <div className="hidden lg:flex lg:items-start lg:gap-3">
+              <AppStoreBadge compact />
+              <GooglePlayButton compact />
             </div>
             <ExploreIronBuddyButton />
             <a
