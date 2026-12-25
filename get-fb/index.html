@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="ironbuddy-page" content="forward">
+<title>IronBuddy: Nutrition Tracker</title>
+<link rel="icon" href="/favicon.ico">
+<style>@font-face{font-family:"Inter";font-weight:400 600;font-display:swap;src:url(/fonts/inter/latin.woff2) format("woff2")}
+body{margin:0;background:#14110d;color:#a89f92;font:16px "Inter",system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{max-width:22rem;padding:2rem 1rem}h1{color:#f0ebe3;font-size:1.35rem;font-weight:600;margin:1rem 0 .75rem}p{line-height:1.5;margin:.75rem 0}a{color:#f2b33d}
+.badge{display:inline-block;margin:.5rem 0}.badge img{display:block}.badges{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;align-items:flex-start}.soon{display:inline-flex;flex-direction:column;align-items:center;margin:.5rem 0}.soon span{font-size:.75rem}.tm{font-size:.75rem;color:#7a7166}
+.opening{display:none}.android .opening,.iphone .opening{display:block}.android .store,.iphone .store{display:none}</style>
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.className = "iphone";
+  else if (true && /Android/i.test(ua)) document.documentElement.className = "android";
+})();
+</script>
+</head>
+<body>
+<main>
+<img src="/logo-mark.png" alt="" width="64" height="64">
+<h1>IronBuddy: Nutrition Tracker</h1>
+<p class="opening">Opening the store&hellip; <a class="go" href="https://apps.apple.com/us/app/ironbuddy-nutrition-tracker/id6827691306">Tap here if nothing happens</a></p>
+<div class="store">
+<div class="badges">
+<a class="badge ios" href="https://apps.apple.com/us/app/ironbuddy-nutrition-tracker/id6827691306"><img src="/badges/app-store-badge.svg" alt="Download on the App Store" width="159" height="53"></a>
+<a class="badge play" href="https://play.google.com/store/apps/details?id=com.ironbuddy.nutrition&amp;referrer=utm_source%3Dfacebook%26utm_medium%3Dbio%26utm_campaign%3Dbio"><img src="/badges/google-play-badge.svg" alt="Get it on Google Play" width="180" height="53"></a>
+</div>
+<p>On the App Store for iPhone and on Google Play for Android.</p>
+<p class="tm">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+</div>
+</main>
+<script>
+(function () {
+  var gc = document.querySelector("script[data-goatcounter]");
+  function count(vars) {
+    if (!gc) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(vars);
+    else gc.addEventListener("load", function () { window.goatcounter.count(vars); });
+  }
+  var play = { event: true, path: "nutrition-bio-play-fb", title: "Facebook bio to Google Play (Nutrition)" };
+  var ios = { event: true, path: "nutrition-bio-app-store-fb", title: "Facebook bio to the App Store (Nutrition)" };
+  var device = document.documentElement.className;
+  if (device === "android" || device === "iphone") {
+    var target = device === "iphone" ? "https://apps.apple.com/us/app/ironbuddy-nutrition-tracker/id6827691306" : "https://play.google.com/store/apps/details?id=com.ironbuddy.nutrition&referrer=utm_source%3Dfacebook%26utm_medium%3Dbio%26utm_campaign%3Dbio";
+    document.querySelector(".go").href = target;
+    count(device === "iphone" ? ios : play);
+    var done = false;
+    var go = function () { if (!done) { done = true; location.replace(target); } };
+    if (!gc || (window.goatcounter && window.goatcounter.count)) setTimeout(go, gc ? 250 : 0);
+    else gc.addEventListener("load", function () { setTimeout(go, 250); });
+    setTimeout(go, 1500);
+  } else {
+    var playLink = document.querySelector(".play");
+    if (playLink) playLink.addEventListener("click", function () { count(play); });
+    document.querySelector(".ios").addEventListener("click", function () { count(ios); });
+  }
+})();
+</script>
+</body>
+</html>
