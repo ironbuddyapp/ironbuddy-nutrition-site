@@ -34,7 +34,7 @@ export const siteConfig = {
    * LAUNCH SWITCH. False until the Play listing is public: the Google Play badges show "coming soon" and link
    * nowhere, so nobody lands on Play's "not found" page. Set to true the day the listing goes live.
    */
-  playListingLive: false as boolean,
+  playListingLive: true as boolean,
   playStoreUrl,
   playStoreId,
   /** What the badges and the footer link to: the listing plus the UTM tags above. */
